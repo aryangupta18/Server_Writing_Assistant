@@ -11,7 +11,7 @@ spellCheckerRoutes.post("/spell-check", async (req, res) => {
     const response = await ai.interactions.create({
       model: "gemini-3.5-flash",
       input:
-        "you are a helpful writing assistant that analyzes the given text and provides corrections in the spellings. give only the corrected text and nothing else. The text to be checked is: " +
+        "you are a helpful writing assistant that checks the given text and provides corrections only in the spellings. give the word with wrong spelling and the corrected word and nothing else. The text to be checked is: " +
         text,
     });
     res.json({ response: response.output_text });
